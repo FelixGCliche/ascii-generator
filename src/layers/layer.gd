@@ -53,6 +53,7 @@ var input_tex: Texture2D:
 			value.changed.connect(_on_input_tex_changed)
 		refresh_size()
 		request_update()
+		_on_input_set()
 
 var _material := ShaderMaterial.new()
 var _values := {}
@@ -186,3 +187,9 @@ func _on_input_tex_changed() -> void:
 func _apply_shader() -> void:
 	_material.shader = shader if (enabled and shader) else PASSTHROUGH_SHADER
 	request_update()
+
+
+## Virtual hook, called at the end of the [member input_tex] setter (after the new texture was
+## applied, the size refreshed and an update requested).
+func _on_input_set() -> void:
+	pass
