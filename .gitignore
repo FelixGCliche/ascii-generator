@@ -29,4 +29,10 @@ build-*/
 .plugged/
 addons/*
 !addons/gd-plug/
+
+# IDE-specific ignores
+.idea/
+.vscode/
+.claude/
+
 .wrangler/
