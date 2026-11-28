@@ -1,17 +1,30 @@
 class_name GaussianBlurLayer
-extends Layer
-## One axis of a separable Gaussian blur. Chain a horizontal and a vertical instance.
+extends MultiPassLayer
+## Separable Gaussian blur: a horizontal pass followed by a vertical pass, sharing one sigma.
 
 enum Axis { HORIZONTAL, VERTICAL }
 
 const SHADER := preload("res://src/shaders/gaussian_blur.gdshader")
 
+var _sigma := _sigma_param()
 
-func _init(axis: Axis = Axis.HORIZONTAL) -> void:
+
+func _init() -> void:
 	super()
-	name = &"GaussianBlurH" if axis == Axis.HORIZONTAL else &"GaussianBlurV"
-	shader = SHADER
-	params = [_sigma_param(), _axis_param(axis)]
+	name = &"GaussianBlur"
+	params = [_sigma]
+
+
+func _build_passes() -> Array[Layer]:
+	return [_make_pass(&"Horizontal", Axis.HORIZONTAL), _make_pass(&"Vertical", Axis.VERTICAL)]
+
+
+func _make_pass(pass_name: StringName, axis: Axis) -> Layer:
+	var pass_layer := Layer.new()
+	pass_layer.name = pass_name
+	pass_layer.shader = SHADER
+	pass_layer.params = [_sigma, _axis_param(axis)]
+	return pass_layer
 
 
 static func _sigma_param() -> LayerParam:
