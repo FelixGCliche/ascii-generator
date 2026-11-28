@@ -9,7 +9,7 @@ func before_each() -> void:
 
 
 func test_defaults() -> void:
-	assert_eq(_layer.name, &"GaussianBlur")
+	assert_eq(_layer.name, &"Blur")
 	assert_almost_eq(float(_layer.get_param(&"sigma")), 1.0, 0.0001)
 
 

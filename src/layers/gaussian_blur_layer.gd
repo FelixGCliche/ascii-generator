@@ -11,7 +11,7 @@ var _sigma := _sigma_param()
 
 func _init() -> void:
 	super()
-	name = &"GaussianBlur"
+	name = &"Blur"
 	params = [_sigma]
 
 
